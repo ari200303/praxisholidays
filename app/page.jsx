@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import SiteHeader from "./components/site-header";
 
 const destinations = [
   {
@@ -97,7 +98,6 @@ function Brand({ inverse = false }) {
 }
 
 export default function Home() {
-  const [menuOpen, setMenuOpen] = useState(false);
   const [destination, setDestination] = useState("");
   const [travelStyle, setTravelStyle] = useState("");
   const [duration, setDuration] = useState("");
@@ -167,33 +167,7 @@ export default function Home() {
 
   return (
     <>
-      <header className="site-header">
-        <div className="nav-shell">
-          <Brand inverse />
-          <button
-            className={`menu-toggle${menuOpen ? " is-open" : ""}`}
-            type="button"
-            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((open) => !open)}
-          >
-            <span />
-            <span />
-          </button>
-          <nav className={menuOpen ? "main-nav nav-open" : "main-nav"} aria-label="Main navigation">
-            {[
-              ["About Us", "#about"],
-              ["Destinations", "#destinations"],
-              ["Tours", "#tours"],
-              ["Experiences", "#experiences"],
-            ].map(([label, href]) => (
-              <a key={label} href={href} onClick={() => setMenuOpen(false)}>
-                {label}
-              </a>
-            ))}
-          </nav>
-        </div>
-      </header>
+      <SiteHeader isHome />
 
       <main id="top">
         <section className="hero">

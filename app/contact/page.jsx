@@ -1,4 +1,5 @@
 import ContactForm from "./contact-form";
+import SiteHeader from "../components/site-header";
 
 export const metadata = {
   title: "Plan your journey — Praxis Holidays",
@@ -9,19 +10,7 @@ export const metadata = {
 export default function ContactPage() {
   return (
     <div className="contact-page">
-      <header className="contact-header">
-        <div className="nav-shell">
-          <a className="brand brand-inverse" href="/" aria-label="Praxis Holidays home">
-            <span className="brand-mark">P</span>
-            <span className="brand-name"><strong>PRAXIS</strong><small>HOLIDAYS</small></span>
-          </a>
-          <nav className="main-nav" aria-label="Main navigation">
-            <a href="/#about">About Us</a>
-            <a href="/#destinations">Destinations</a>
-            <a href="/#tours">Tours</a>
-          </nav>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main>
         <section className="contact-hero">
