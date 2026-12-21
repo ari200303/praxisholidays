@@ -365,7 +365,7 @@ body {
     radial-gradient(ellipse at 9% 25%, rgba(230, 215, 198, .18), transparent 34%),
     #f6f1e9;
 }
-.site-header { border-color: rgba(255,255,255,.17); backdrop-filter: blur(7px); }
+.site-header { background: transparent; border-color: transparent; backdrop-filter: none; }
 .hero-backdrop {
   background:
     radial-gradient(ellipse at 78% 45%, rgba(183, 115, 91, .54), transparent 33%),
