@@ -175,7 +175,7 @@ export default function Home() {
           <div className="hero-backdrop" />
           <div className="hero-inner page-width">
             <div className="hero-copy reveal-on-scroll">
-              <p className="eyebrow eyebrow-light"><span /> BESPOKE JOURNEYS WORLDWIDE</p>
+            
               <h1>
                 Travel beyond
                 <br />
@@ -199,7 +199,7 @@ export default function Home() {
               <div className="float-note note-bottom"><span className="avatar-stack">✺</span><span>Made for you,<br /><strong>down to the detail.</strong></span></div>
               <span className="art-coordinate">20° 35&apos; N&nbsp; 72° 56&apos; E</span>
             </div>
-            <div className="hero-index reveal-on-scroll"><strong>01</strong><span /> 03 <small>SCROLL TO EXPLORE</small></div>
+          
           </div>
           <form className="journey-search page-width" onSubmit={searchJourneys}>
             <label className="search-field">
@@ -238,7 +238,7 @@ export default function Home() {
 
         <section className="intro-section section-pad" id="about">
           <div className="intro-heading reveal-on-scroll">
-            <p className="eyebrow"><span /> WHY TRAVEL WITH US</p>
+            
             <h2>Because every journey should feel <em>personal.</em></h2>
           </div>
           <div className="intro-side reveal-on-scroll">
@@ -263,10 +263,10 @@ export default function Home() {
         <section className="destinations-section section-pad" id="destinations">
           <div className="section-heading reveal-on-scroll">
             <div>
-              <p className="eyebrow"><span /> PLACES WITH A POINT OF VIEW</p>
+            
               <h2>Somewhere <em>extraordinary.</em></h2>
             </div>
-            <p className="heading-note">A little off the expected path.<br />A lot closer to what moves you.</p>
+
           </div>
           <div className="destination-grid">
             {destinations.map((place) => (
@@ -286,7 +286,7 @@ export default function Home() {
         <section className="tours-section section-pad" id="tours">
           <div className="section-heading tours-heading reveal-on-scroll">
             <div>
-              <p className="eyebrow"><span /> A FEW GOOD PLACES TO BEGIN</p>
+            
               <h2>Journeys to <em>remember.</em></h2>
             </div>
             <div className="carousel-actions">
@@ -325,10 +325,10 @@ export default function Home() {
         <section className="experience-section section-pad">
           <div className="section-heading reveal-on-scroll">
             <div>
-              <p className="eyebrow"><span /> FIND YOUR KIND OF EXTRAORDINARY</p>
+        
               <h2>Travel for the <em>feeling.</em></h2>
             </div>
-            <p className="heading-note">The moments you remember are rarely on the itinerary.<br />We make room for them.</p>
+            
           </div>
           <div className="experience-grid">
             {[
@@ -376,9 +376,9 @@ export default function Home() {
             <div className="image-caption">A little less planning. A lot more being there.</div>
           </div>
           <div className="effortless-copy reveal-on-scroll">
-            <p className="eyebrow"><span /> MORE THAN A HOLIDAY</p>
+            
             <h2>Travel, made <em>effortless.</em></h2>
-            <p className="effortless-description">From the first conversation to the moment you return home, every detail is handled with care. All you need to do is be present.</p>
+      
             <ul>
               <li><span>01</span> A travel designer who gets you</li>
               <li><span>02</span> Thoughtful support, all the way</li>
@@ -390,9 +390,9 @@ export default function Home() {
 
         <section className="planning-section section-pad">
           <div className="planning-heading reveal-on-scroll">
-            <p className="eyebrow eyebrow-light"><span /> GOOD JOURNEYS START WITH A CONVERSATION</p>
+        
             <h2>From first hello<br />to <em>take-off.</em></h2>
-            <p>Considered, personal, and easy from the very beginning.</p>
+            
             <a className="button button-lime" href="/contact">Let&apos;s get started <Arrow diagonal /></a>
           </div>
           <div className="planning-steps">
@@ -412,9 +412,9 @@ export default function Home() {
 
         <section className="faq-section section-pad">
           <div className="faq-intro reveal-on-scroll">
-            <p className="eyebrow"><span /> A FEW THINGS YOU MAY BE WONDERING</p>
+          
             <h2>Good to <em>know.</em></h2>
-            <p>Have another question? We&apos;re always happy to talk it through.</p>
+          
             <a className="text-link" href="/contact">Ask us anything <Arrow diagonal /></a>
           </div>
           <div className="faq-list">
@@ -434,9 +434,9 @@ export default function Home() {
         </section>
 
         <section className="quote-section reveal-on-scroll">
-          <p className="eyebrow eyebrow-light"><span /> THE BEST SOUVENIR IS A STORY</p>
+          
           <blockquote>“The kind of trip that makes you forget to check your phone.”</blockquote>
-          <p className="quote-byline"><span></span> JUST BACK FROM SRI LANKA</p>
+        
         </section>
       </main>
 

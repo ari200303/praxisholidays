@@ -17,7 +17,7 @@ export default function SiteFooter({ compact = false }) {
       {!compact && (
         <div className="footer-cta reveal-on-scroll">
           <div>
-            <p className="eyebrow eyebrow-light"><span /> YOUR NEXT CHAPTER STARTS HERE</p>
+        
             <h2>Let&apos;s make it <em>unforgettable.</em></h2>
           </div>
           <a href="/contact">Tell us what you&apos;re dreaming of <span aria-hidden="true">↗</span></a>
@@ -32,10 +32,7 @@ export default function SiteFooter({ compact = false }) {
           <p className="footer-description">
             Thoughtfully curated luxury journeys, designed around the way you want to feel.
           </p>
-          <div className="footer-accreditation" aria-label="Accreditation">
-            <span>IATO</span>
-            <small>Trusted travel partner</small>
-          </div>
+        
         </div>
 
         <div className="footer-column reveal-on-scroll">
