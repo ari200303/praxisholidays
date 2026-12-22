@@ -1,5 +1,6 @@
 import ContactForm from "./contact-form";
 import SiteHeader from "../components/site-header";
+import SiteFooter from "../components/site-footer";
 
 export const metadata = {
   title: "Plan your journey — Praxis Holidays",
@@ -45,16 +46,7 @@ export default function ContactPage() {
         </section>
       </main>
 
-      <footer className="site-footer contact-footer">
-        <div className="footer-bottom">
-          <a className="brand brand-inverse" href="/" aria-label="Praxis Holidays home">
-            <span className="brand-mark">P</span>
-            <span className="brand-name"><strong>PRAXIS</strong><small>HOLIDAYS</small></span>
-          </a>
-          <p>© 2026 Praxis Holidays. Made for going places.</p>
-          <a href="/">Back to the journeys <span aria-hidden="true">↗</span></a>
-        </div>
-      </footer>
+      <SiteFooter compact />
     </div>
   );
 }

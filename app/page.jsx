@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import SiteHeader from "./components/site-header";
+import SiteFooter from "./components/site-footer";
 
 const destinations = [
   {
@@ -88,11 +89,11 @@ function Arrow({ diagonal = false }) {
 function Brand({ inverse = false }) {
   return (
     <a className={`brand${inverse ? " brand-inverse" : ""}`} href="#top" aria-label="Praxis Holidays home">
-      <span className="brand-mark">P</span>
-      <span className="brand-name">
-        <strong>PRAXIS</strong>
-        <small>HOLIDAYS</small>
-      </span>
+      <img
+        className="brand-logo"
+        src="/praxis-logo.webp"
+        alt="Praxis Holidays"
+      />
     </a>
   );
 }
@@ -439,20 +440,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="site-footer">
-        <div className="footer-cta">
-          <div className="reveal-on-scroll">
-            <p className="eyebrow eyebrow-light"><span /> YOUR NEXT CHAPTER STARTS HERE</p>
-            <h2>Let&apos;s make it <em>unforgettable.</em></h2>
-          </div>
-          <a href="/contact">Tell us what you&apos;re dreaming of <Arrow diagonal /></a>
-        </div>
-        <div className="footer-bottom">
-          <Brand inverse />
-          <p>© 2026 Praxis Holidays. Made for going places.</p>
-          <div><a href="#top">Instagram</a><a href="#top">Facebook</a></div>
-        </div>
-      </footer>
+      <SiteFooter />
 
     </>
   );

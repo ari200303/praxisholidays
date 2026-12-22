@@ -20,11 +20,11 @@ export default function SiteHeader({ isHome = false }) {
           href={isHome ? "#top" : "/"}
           aria-label="Praxis Holidays home"
         >
-          <span className="brand-mark">P</span>
-          <span className="brand-name">
-            <strong>PRAXIS</strong>
-            <small>HOLIDAYS</small>
-          </span>
+          <img
+            className="brand-logo"
+            src="/praxis-logo.webp"
+            alt="Praxis Holidays"
+          />
         </a>
         <button
           className={`menu-toggle${menuOpen ? " is-open" : ""}`}
