@@ -16,7 +16,7 @@ export default function ContactPage() {
       <main>
         <section className="contact-hero">
           <div className="page-width contact-hero-inner">
-            <p className="eyebrow eyebrow-light"><span /> YOUR NEXT JOURNEY STARTS HERE</p>
+        
             <h1>Tell us what you&apos;re <em>dreaming of.</em></h1>
             <p>Big plans, half-formed ideas, or just a feeling you want to follow. We&apos;re listening.</p>
           </div>
@@ -24,7 +24,7 @@ export default function ContactPage() {
 
         <section className="contact-content page-width">
           <aside className="contact-aside">
-            <p className="eyebrow"><span /> LET&apos;S MAKE A PLAN</p>
+          
             <h2>A good trip begins with a <em>hello.</em></h2>
             <p>Share a few details and one of our travel designers will be in touch to start shaping something just for you.</p>
             <div className="contact-detail">

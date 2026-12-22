@@ -102,7 +102,6 @@ export default function Home() {
   const [destination, setDestination] = useState("");
   const [travelStyle, setTravelStyle] = useState("");
   const [duration, setDuration] = useState("");
-  const [activeFilter, setActiveFilter] = useState("");
   const [journeyOffset, setJourneyOffset] = useState(0);
 
   useEffect(() => {
@@ -129,10 +128,10 @@ export default function Home() {
 
   const filteredJourneys = useMemo(() => {
     let result = journeys;
-    if (activeFilter) {
+    if (destination) {
       result = result.filter(
         (journey) =>
-          journey.destination.toLowerCase() === activeFilter.toLowerCase(),
+          journey.destination.toLowerCase() === destination.toLowerCase(),
       );
     }
     if (travelStyle) {
@@ -145,7 +144,7 @@ export default function Home() {
       });
     }
     return result;
-  }, [activeFilter, duration, travelStyle]);
+  }, [destination, duration, travelStyle]);
 
   const visibleJourneys = useMemo(() => {
     if (filteredJourneys.length < 2) return filteredJourneys;
@@ -155,8 +154,14 @@ export default function Home() {
 
   function searchJourneys(event) {
     event.preventDefault();
-    setActiveFilter(destination);
     document.getElementById("tours")?.scrollIntoView({ behavior: "smooth" });
+  }
+
+  function clearJourneyFilters() {
+    setDestination("");
+    setTravelStyle("");
+    setDuration("");
+    setJourneyOffset(0);
   }
 
   function moveJourneys(direction) {
@@ -165,6 +170,12 @@ export default function Home() {
       Math.max(filteredJourneys.length, 1),
     );
   }
+
+  const filterSummary = [
+    destination,
+    travelStyle,
+    duration === "short" ? "Up to 7 days" : duration === "long" ? "8 days or more" : "",
+  ].filter(Boolean);
 
   return (
     <>
@@ -175,7 +186,7 @@ export default function Home() {
           <div className="hero-backdrop" />
           <div className="hero-inner page-width">
             <div className="hero-copy reveal-on-scroll">
-              <p className="eyebrow eyebrow-light"><span /> BESPOKE JOURNEYS WORLDWIDE</p>
+  
               <h1>
                 Travel beyond
                 <br />
@@ -199,46 +210,13 @@ export default function Home() {
               <div className="float-note note-bottom"><span className="avatar-stack">✺</span><span>Made for you,<br /><strong>down to the detail.</strong></span></div>
               <span className="art-coordinate">20° 35&apos; N&nbsp; 72° 56&apos; E</span>
             </div>
-            <div className="hero-index reveal-on-scroll"><strong>01</strong><span /> 03 <small>SCROLL TO EXPLORE</small></div>
+        
+
           </div>
-          <form className="journey-search page-width" onSubmit={searchJourneys}>
-            <label className="search-field">
-              <span><small>DESTINATION</small>
-                <select value={destination} onChange={(event) => setDestination(event.target.value)} aria-label="Choose a destination">
-                  <option value="">Where to?</option>
-                  <option>Dubai</option>
-                  <option>Turkey</option>
-                  <option>Thailand</option>
-                  <option>Sri Lanka</option>
-                </select>
-              </span>
-            </label>
-            <label className="search-field">
-              <span><small>TRAVEL STYLE</small>
-                <select value={travelStyle} onChange={(event) => setTravelStyle(event.target.value)} aria-label="Choose a travel style">
-                  <option value="">Any style</option>
-                  <option>Adventure</option>
-                  <option>Culture</option>
-                  <option>Relaxation</option>
-                </select>
-              </span>
-            </label>
-            <label className="search-field">
-              <span><small>TRIP LENGTH</small>
-                <select value={duration} onChange={(event) => setDuration(event.target.value)} aria-label="Choose a trip length">
-                  <option value="">Any duration</option>
-                  <option value="short">Up to 7 days</option>
-                  <option value="long">8 days or more</option>
-                </select>
-              </span>
-            </label>
-            <button className="search-submit" type="submit">Search journeys</button>
-          </form>
         </section>
 
         <section className="intro-section section-pad" id="about">
           <div className="intro-heading reveal-on-scroll">
-            <p className="eyebrow"><span /> WHY TRAVEL WITH US</p>
             <h2>Because every journey should feel <em>personal.</em></h2>
           </div>
           <div className="intro-side reveal-on-scroll">
@@ -263,10 +241,10 @@ export default function Home() {
         <section className="destinations-section section-pad" id="destinations">
           <div className="section-heading reveal-on-scroll">
             <div>
-              <p className="eyebrow"><span /> PLACES WITH A POINT OF VIEW</p>
+              
               <h2>Somewhere <em>extraordinary.</em></h2>
             </div>
-            <p className="heading-note">A little off the expected path.<br />A lot closer to what moves you.</p>
+            
           </div>
           <div className="destination-grid">
             {destinations.map((place) => (
@@ -286,7 +264,7 @@ export default function Home() {
         <section className="tours-section section-pad" id="tours">
           <div className="section-heading tours-heading reveal-on-scroll">
             <div>
-              <p className="eyebrow"><span /> A FEW GOOD PLACES TO BEGIN</p>
+              
               <h2>Journeys to <em>remember.</em></h2>
             </div>
             <div className="carousel-actions">
@@ -294,10 +272,14 @@ export default function Home() {
               <button type="button" aria-label="Next journeys" onClick={() => moveJourneys(1)}>→</button>
             </div>
           </div>
-          {activeFilter && (
-            <div className="filter-status">
-              <span>Showing journeys for <strong>{activeFilter}</strong></span>
-              <button type="button" onClick={() => { setActiveFilter(""); setDestination(""); }}>Clear filter <span aria-hidden="true">×</span></button>
+          {filterSummary.length > 0 && (
+            <div className="filter-status" role="status" aria-live="polite">
+              <span>
+                Showing <strong>{filteredJourneys.length}</strong>{" "}
+                {filteredJourneys.length === 1 ? "journey" : "journeys"} for{" "}
+                <strong>{filterSummary.join(" · ")}</strong>
+              </span>
+              <button type="button" onClick={clearJourneyFilters}>Clear filters <span aria-hidden="true">×</span></button>
             </div>
           )}
           {visibleJourneys.length ? (
@@ -317,18 +299,17 @@ export default function Home() {
               ))}
             </div>
           ) : (
-            <div className="empty-state"><p>No journeys match those filters just yet.</p><button type="button" onClick={() => { setActiveFilter(""); setDestination(""); setTravelStyle(""); setDuration(""); }}>See all journeys <Arrow /></button></div>
+            <div className="empty-state"><p>No journeys match those filters just yet.</p><button type="button" onClick={clearJourneyFilters}>See all journeys <Arrow /></button></div>
           )}
-          <a className="text-link all-journeys" href="/contact">Your journey, your way <Arrow diagonal /></a>
+           <a className="button all-journeys" href="/contact">Your journey, your way <Arrow /></a>
         </section>
 
         <section className="experience-section section-pad">
           <div className="section-heading reveal-on-scroll">
             <div>
-              <p className="eyebrow"><span /> FIND YOUR KIND OF EXTRAORDINARY</p>
               <h2>Travel for the <em>feeling.</em></h2>
             </div>
-            <p className="heading-note">The moments you remember are rarely on the itinerary.<br />We make room for them.</p>
+            
           </div>
           <div className="experience-grid">
             {[
@@ -376,7 +357,7 @@ export default function Home() {
             <div className="image-caption">A little less planning. A lot more being there.</div>
           </div>
           <div className="effortless-copy reveal-on-scroll">
-            <p className="eyebrow"><span /> MORE THAN A HOLIDAY</p>
+            
             <h2>Travel, made <em>effortless.</em></h2>
             <p className="effortless-description">From the first conversation to the moment you return home, every detail is handled with care. All you need to do is be present.</p>
             <ul>
@@ -390,7 +371,7 @@ export default function Home() {
 
         <section className="planning-section section-pad">
           <div className="planning-heading reveal-on-scroll">
-            <p className="eyebrow eyebrow-light"><span /> GOOD JOURNEYS START WITH A CONVERSATION</p>
+          
             <h2>From first hello<br />to <em>take-off.</em></h2>
             <p>Considered, personal, and easy from the very beginning.</p>
             <a className="button button-lime" href="/contact">Let&apos;s get started <Arrow diagonal /></a>
@@ -412,7 +393,7 @@ export default function Home() {
 
         <section className="faq-section section-pad">
           <div className="faq-intro reveal-on-scroll">
-            <p className="eyebrow"><span /> A FEW THINGS YOU MAY BE WONDERING</p>
+            
             <h2>Good to <em>know.</em></h2>
             <p>Have another question? We&apos;re always happy to talk it through.</p>
             <a className="text-link" href="/contact">Ask us anything <Arrow diagonal /></a>
@@ -434,9 +415,9 @@ export default function Home() {
         </section>
 
         <section className="quote-section reveal-on-scroll">
-          <p className="eyebrow eyebrow-light"><span /> THE BEST SOUVENIR IS A STORY</p>
-          <blockquote>“The kind of trip that makes you forget to check your phone.”</blockquote>
-          <p className="quote-byline"><span></span> JUST BACK FROM SRI LANKA</p>
+        
+          <blockquote> “The kind of trip that makes you forget to check your phone.”</blockquote>
+        
         </section>
       </main>
 
