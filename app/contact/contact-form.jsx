@@ -68,8 +68,8 @@ export default function ContactForm() {
             <option value="">Choose one</option>
             <option>Just me</option>
             <option>2 travellers</option>
-            <option>3-5 travellers</option>
-            <option>10 or more</option>
+            <option>3–5 travellers</option>
+            <option>6 or more</option>
           </select>
         </label>
         <label className="form-message">
